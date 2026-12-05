@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import AuthHeaderActions from "./components/AuthHeaderActions";
 import ContinueWatchingButton from "./components/ContinueWatchingButton";
 import SeasonRowsSection from "./components/SeasonRowsSection";
@@ -36,15 +37,15 @@ export default function Home() {
           </div>
 
           <nav className="mobile-top-nav order-3 flex w-full items-center gap-4 overflow-x-auto whitespace-nowrap text-[11px] text-white/80 sm:order-none sm:w-auto sm:gap-6 sm:text-sm">
-            <a href="./" className="hover:text-white">
+            <Link href="/" className="hover:text-white">
               <LanguageText textKey="home" />
-            </a>
+            </Link>
             <a href="#" className="hover:text-white">
               <LanguageText textKey="seriesTv" />
             </a>
-            <a href="./timeline" className="hover:text-white">
+            <Link href="/timeline" className="hover:text-white">
               <LanguageText textKey="timeline" />
-            </a>
+            </Link>
           </nav>
 
           <AuthHeaderActions />

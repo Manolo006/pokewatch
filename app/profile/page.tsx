@@ -1223,12 +1223,21 @@ export default function ProfilePage({
 
     const loadDurationSeconds = async () => {
       try {
-        const response = await fetch("/api/watched-durations");
-        if (!response.ok) return;
+        const candidates = ["./api/watched-durations", "../api/watched-durations", "/api/watched-durations"];
+        let data: { durationsBySeason?: Record<number, Record<number, number>> } | null = null;
 
-        const data = (await response.json()) as {
-          durationsBySeason?: Record<number, Record<number, number>>;
-        };
+        for (const url of candidates) {
+          try {
+            const response = await fetch(url);
+            if (!response.ok) continue;
+            data = (await response.json()) as {
+              durationsBySeason?: Record<number, Record<number, number>>;
+            };
+            if (data?.durationsBySeason) break;
+          } catch {
+            // try next candidate
+          }
+        }
 
         if (!active || !data?.durationsBySeason) return;
         setDurationSecondsBySeasonEpisode(data.durationsBySeason);

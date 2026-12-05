@@ -9,6 +9,7 @@ export const seasonPlaylists: Partial<Record<number, string>> = {
   8: "https://youtube.com/playlist?list=PLRcHmntfmJ8BdccTC3w86qIBdUjNDfPGV",
   9: "https://youtube.com/playlist?list=PLRcHmntfmJ8DzeYoWwk7RsAbl2w-sg0zR",
   10: "https://youtube.com/playlist?list=PLJCkfNkMHldU",
+  11: "https://youtube.com/playlist?list=PLcVo6_-BE45A",
 };
 
 export const getSeasonPlaylistUrl = (seasonNumber: number) => seasonPlaylists[seasonNumber] ?? null;

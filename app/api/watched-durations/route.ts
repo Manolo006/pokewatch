@@ -1,4 +1,4 @@
-import { getSeasonPlaylistUrl } from "@/app/data/seasonPlaylists";
+import { getSeasonPlaylistUrl, seasonPlaylists } from "@/app/data/seasonPlaylists";
 import { getYouTubePlaylistVideos } from "@/app/lib/youtubePlaylist";
 
 export const dynamic = "force-static";
@@ -24,7 +24,10 @@ function parseDurationLabelToSeconds(duration?: string) {
 export async function GET() {
   const durationsBySeason: SeasonEpisodeDurationMap = {};
 
-  const seasons = [1, 2, 3, 4, 5, 6, 7, 8];
+  const seasons = Object.keys(seasonPlaylists)
+    .map(Number)
+    .filter((seasonNumber) => Number.isInteger(seasonNumber) && seasonNumber > 0)
+    .sort((a, b) => a - b);
 
   await Promise.all(
     seasons.map(async (seasonNumber) => {
